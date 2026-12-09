@@ -24,6 +24,30 @@
           "value": "该恒等式给出卡塔兰数偶次卷积幂在阶数为 $(k+m)n+1+m$ 时的 Hankel 行列式。固定 $k,m$ 后，校正符号所得的值为 $(n+1)^{k-1}$ 乘一个只依赖于 $m$ 的符号。"
         }
       },
+      "review": {
+        "boundary_cases": "The sole undefined zero-power pair is (k,m)=(1,−1). For other m=−1 the offset is zero. For k=1 the offset is one full period. Negative coefficient indices have value zero, and the empty determinant has value one.",
+        "correspondence": {
+          "conclusion": "At convolution power 2(k+m), shift −m and order (k+m)n+1+m, multiplying the determinant by (−1)^(n choose(k+m,2)) gives (−1)^choose(m+1,2) times (n+1)^(k−1).",
+          "correspondence": "The bounds on k+m and 1+m make both natural-number conversions exact. All matrix indices are cast to integers before adding the shift. Equation (1) evaluates integer coefficients, so equality over ℚ preserves the source determinant equality.",
+          "definitions": "The nonnegative-index coefficient uses the binomial quotient in (1), and the negative-index coefficient is zero. The finite determinant uses exactly the index sum plus the signed shift.",
+          "hypotheses": "Integers n,k≥1 and m≥−1 with k+m≥1. The last constraint states explicitly the positive convolution power required by the definition on p. 1.",
+          "reviewer": "site-review-nQgAFFP1MrVgihm2tOSdd-D1AcWhP0_h0gZCfTtue98",
+          "scope": "The entire defined second identity of (18), including the zero offset for m=−1 and the full-period offset for k=1.",
+          "source_statement": "Johann Cigler, arXiv:2308.07642v2, p. 4, §2.1, Conjecture 5, second identity of (18). Coefficients and determinants are defined on p. 1 in (1)–(2)."
+        },
+        "dependencies": "Mathlib natural binomial coefficients, rational arithmetic, and finite matrix determinants. The frozen file compiled with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "n,k, the order, and exponents are natural numbers. m, the Hankel shift, and coefficient indices are integers. Coefficients and determinants are evaluated over ℚ.",
+        "evidence": {
+          "audit_sha256": "e6c72186ffc49933e50a1c8c1dfbc35f86a0fd9b467efb52230fabda5dd26431",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0db1c9f7f33e34e34c4d43df7afb962744e2f1498fbf1397df7d77dd59d3a99c"
+        },
+        "nonvacuity": "At (n,k,m)=(1,2,0), the order-three determinant is −2 and both signed sides equal 2. At (1,2,1), the order-five determinant is 2 and both signed sides equal −2. The latter matrix uses the negative-index branch.",
+        "preparer": "site-publication-fb3846ee818d9edc0d3bc05cc4ef24a35296abed",
+        "reviewer": "site-review-nQgAFFP1MrVgihm2tOSdd-D1AcWhP0_h0gZCfTtue98",
+        "source_sha256": "8c5681a627659e8251a25d04c405c2428c0c05ce78affc304babfbf5e303badc",
+        "target_digest": "e3e090b18f463b277255138c8bf9052783dac8336d6bbefe902d12ceeb74fcfe"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "fb3846ee818d9edc0d3bc05cc4ef24a35296abed",
         "sha256": "8c5681a627659e8251a25d04c405c2428c0c05ce78affc304babfbf5e303badc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e3e090b18f463b277255138c8bf9052783dac8336d6bbefe902d12ceeb74fcfe"
     }
   }
