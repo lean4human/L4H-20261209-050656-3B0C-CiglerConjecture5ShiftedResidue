@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "C_{r,j}=\\begin{cases}\n\\dfrac{r}{2j+r}\\binom{2j+r}{j}, & j\\ge 0,\\\\\n0, & j<0.\n\\end{cases}",
+      "id": "convolution-coefficients",
+      "lean_fragment": "def CiglerConjecture5ShiftedResidue.catalanPowerCoeff (r : ℕ) (j : ℤ) : ℚ :=\n  if 0 ≤ j then\n    (r : ℚ) / (2 * (j.toNat : ℚ) + r) * ((2 * j.toNat + r).choose j.toNat : ℚ)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{r,s}(N)=\\det\\bigl(C_{r,i+j+s}\\bigr)_{0\\le i,j<N},\n\\qquad D_{r,s}(0)=1.",
+      "id": "hankel-determinant",
+      "lean_fragment": "def CiglerConjecture5ShiftedResidue.shiftedHankel (r : ℕ) (s : ℤ) (N : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin N => catalanPowerCoeff r ((i : ℤ) + j + s)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $n,k\\ge 1$ and $m\\ge -1$ with $k+m\\ge 1$, prove the following identity.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (n k : ℕ) (m : ℤ), 1 ≤ n → 1 ≤ k → -1 ≤ m → 0 < (k : ℤ) + m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(-1)^{n\\binom{k+m}{2}}\\,",
+      "id": "signed-determinant",
+      "lean_fragment": "(-1 : ℚ) ^ (n * h.choose 2) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{2k+2m,\\,-m}\\bigl((k+m)n+1+m\\bigr)",
+      "id": "power-shift-and-order",
+      "lean_fragment": "CiglerConjecture5ShiftedResidue.shiftedHankel (2 * h) (-m) (h * n + a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(-1)^{\\binom{m+1}{2}}(n+1)^{k-1}",
+      "id": "explicit-value",
+      "lean_fragment": "(-1 : ℚ) ^ a.choose 2 * (n + 1 : ℚ) ^ (k - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb3846ee818d9edc0d3bc05cc4ef24a35296abed",
+  "reading": {
+    "en": {
+      "contribution": "The second identity of (18) gives the exact signed monomial in n+1 for the even-power determinants at order (k+m)n+1+m.",
+      "credit": "Johann Cigler posed the identity in 2023. The k=1 boundary follows from his theorem 2, which credits Johann Cigler and Christian Krattenthaler (2011), Corollary 15. The k=2, m=−1 case follows from (14)–(15) and the Catalan generating function equation.",
+      "motivation": "Cigler studies which subsequences of shifted Hankel determinants of Catalan convolution powers have polynomial values after correcting their signs.",
+      "statement": "For integers $n,k\\ge 1$ and $m\\ge -1$ with $k+m\\ge 1$, prove the following identity.\n\n$$\n(-1)^{n\\binom{k+m}{2}}\\,\nD_{2k+2m,\\,-m}\\bigl((k+m)n+1+m\\bigr)\n=\n(-1)^{\\binom{m+1}{2}}(n+1)^{k-1}.\n$$",
+      "title": "Cigler’s Conjecture 5 on even Catalan power Hankel determinants at offset 1+m"
+    },
+    "zh": {
+      "contribution": "式 (18) 的第二个恒等式给出偶次幂、阶数为 (k+m)n+1+m 时的行列式值，校正符号后为带指定符号的 (n+1) 单项式。",
+      "credit": "Johann Cigler 于 2023 年提出该恒等式。k=1 的情形由定理 2 得出，该定理援引 Johann Cigler 与 Christian Krattenthaler（2011）的推论 15。k=2、m=−1 的情形由式 (14)–(15) 和卡塔兰生成函数方程得出。",
+      "motivation": "Cigler 研究卡塔兰数卷积幂的移位 Hankel 行列式，考察哪些子序列在校正符号后可写成阶数参数的多项式。",
+      "statement": "对满足 $n,k\\ge 1$、$m\\ge -1$ 且 $k+m\\ge 1$ 的整数 $n,k,m$，证明下列恒等式。\n\n$$\n(-1)^{n\\binom{k+m}{2}}\\,\nD_{2k+2m,\\,-m}\\bigl((k+m)n+1+m\\bigr)\n=\n(-1)^{\\binom{m+1}{2}}(n+1)^{k-1}.\n$$",
+      "title": "Cigler 猜想 5 中阶数偏移为 1+m 的卡塔兰数偶次卷积幂 Hankel 行列式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-050656-3B0C-CiglerConjecture5ShiftedResidue",
+  "review_scope": {
+    "boundary_cases": "The sole undefined zero-power pair is (k,m)=(1,−1). For other m=−1 the offset is zero. For k=1 the offset is one full period. Negative coefficient indices have value zero, and the empty determinant has value one.",
+    "correspondence": {
+      "conclusion": "At convolution power 2(k+m), shift −m and order (k+m)n+1+m, multiplying the determinant by (−1)^(n choose(k+m,2)) gives (−1)^choose(m+1,2) times (n+1)^(k−1).",
+      "correspondence": "The bounds on k+m and 1+m make both natural-number conversions exact. All matrix indices are cast to integers before adding the shift. Equation (1) evaluates integer coefficients, so equality over ℚ preserves the source determinant equality.",
+      "definitions": "The nonnegative-index coefficient uses the binomial quotient in (1), and the negative-index coefficient is zero. The finite determinant uses exactly the index sum plus the signed shift.",
+      "hypotheses": "Integers n,k≥1 and m≥−1 with k+m≥1. The last constraint states explicitly the positive convolution power required by the definition on p. 1.",
+      "reviewer": "site-review-nQgAFFP1MrVgihm2tOSdd-D1AcWhP0_h0gZCfTtue98",
+      "scope": "The entire defined second identity of (18), including the zero offset for m=−1 and the full-period offset for k=1.",
+      "source_statement": "Johann Cigler, arXiv:2308.07642v2, p. 4, §2.1, Conjecture 5, second identity of (18). Coefficients and determinants are defined on p. 1 in (1)–(2)."
+    },
+    "dependencies": "Mathlib natural binomial coefficients, rational arithmetic, and finite matrix determinants. The frozen file compiled with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "n,k, the order, and exponents are natural numbers. m, the Hankel shift, and coefficient indices are integers. Coefficients and determinants are evaluated over ℚ.",
+    "nonvacuity": "At (n,k,m)=(1,2,0), the order-three determinant is −2 and both signed sides equal 2. At (1,2,1), the order-five determinant is 2 and both signed sides equal −2. The latter matrix uses the negative-index branch.",
+    "preparer": "site-publication-fb3846ee818d9edc0d3bc05cc4ef24a35296abed",
+    "reviewer": "site-review-nQgAFFP1MrVgihm2tOSdd-D1AcWhP0_h0gZCfTtue98",
+    "source_sha256": "8c5681a627659e8251a25d04c405c2428c0c05ce78affc304babfbf5e303badc",
+    "target_digest": "e3e090b18f463b277255138c8bf9052783dac8336d6bbefe902d12ceeb74fcfe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "arXiv:2308.07642v2, §2.1, p. 4, Conjecture 5, second identity of (18). 第 2.1 节第 4 页，猜想 5 的式 (18) 第二个恒等式。",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler posed the identity. For k = 1, put h = m + 1. The convolution power is 2h, the shift is 1 − h, and the order is h(n + 1). Equation (10) in Theorem 2 gives this value and credits Corollary 15 of Cigler and Krattenthaler (2011). The case k = 2 and m = −1 follows from the ordinary Catalan determinant evaluation (15), since C(x)² = (C(x) − 1)/x.",
+    "revision": "fb3846ee818d9edc0d3bc05cc4ef24a35296abed",
+    "sha256": "8c5681a627659e8251a25d04c405c2428c0c05ce78affc304babfbf5e303badc"
+  },
+  "source_digest": "8c5681a627659e8251a25d04c405c2428c0c05ce78affc304babfbf5e303badc",
+  "sources": {
+    "README.md": {
+      "sha256": "8c5681a627659e8251a25d04c405c2428c0c05ce78affc304babfbf5e303badc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Rat.Defs\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- The degree-`j` coefficient of the `r`th Catalan power, extended by zero\nfor negative indices. -/\ndef CiglerConjecture5ShiftedResidue.catalanPowerCoeff (r : ℕ) (j : ℤ) : ℚ :=\n  if 0 ≤ j then\n    (r : ℚ) / (2 * (j.toNat : ℚ) + r) * ((2 * j.toNat + r).choose j.toNat : ℚ)\n  else 0\n\n/-- The order-`N` Hankel determinant with integer shift `s`. -/\ndef CiglerConjecture5ShiftedResidue.shiftedHankel (r : ℕ) (s : ℤ) (N : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin N => catalanPowerCoeff r ((i : ℤ) + j + s)).det\n\n/-- Johann Cigler, arXiv:2308.07642v2, Conjecture 5, second identity of (18). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (m : ℤ), 1 ≤ n → 1 ≤ k → -1 ≤ m → 0 < (k : ℤ) + m →\n    let h := ((k : ℤ) + m).toNat\n    let a := (1 + m).toNat\n    (-1 : ℚ) ^ (n * h.choose 2) *\n        CiglerConjecture5ShiftedResidue.shiftedHankel (2 * h) (-m) (h * n + a) =\n      (-1 : ℚ) ^ a.choose 2 * (n + 1 : ℚ) ^ (k - 1)\n",
+    "state": "preparing",
+    "target_digest": "e3e090b18f463b277255138c8bf9052783dac8336d6bbefe902d12ceeb74fcfe"
+  },
+  "target_id": "proposition"
+}

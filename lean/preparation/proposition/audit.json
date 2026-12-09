@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "C(r,0)=1 and C(r,−1)=0 for r>0.",
+      "clause": "convolution-coefficients",
+      "conclusion": "The rational value is the integer convolution coefficient mapped to ℚ, with the stipulated negative-index extension.",
+      "definitions": "For j ≥ 0 the source's closed form uses r/(2j+r) times choose(2j+r,j), evaluated in ℚ. For j < 0 it uses zero.",
+      "dependencies": "Mathlib natural binomial coefficients, rational arithmetic, and finite matrix determinants. The frozen file compiled with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The target calls the coefficient only at r = 2h > 0. In the nonnegative branch, j.toNat preserves j and 2j+r is positive.",
+      "nonvacuity": "C(4,1)=4 from equation (1). The sign in the p. 4 display for D(4,1)(1) differs from this and from the p. 2 display. The singleton index is outside the k=3, m=−1 formula in (18).",
+      "quantifiers": "Each positive integer convolution exponent r and each integer coefficient index j.",
+      "scope_and_credit": "Johann Cigler, arXiv:2308.07642v2, p. 1, equation (1) and the sentence before (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If i+j+s is negative the entry is zero. The empty matrix has determinant one for every shift.",
+      "clause": "hankel-determinant",
+      "conclusion": "The determinant is equation (2). For N=0 the finite determinant has value one.",
+      "definitions": "The entry is C(r,i+j+s). Lean forms the sum in ℤ and takes the finite determinant in ℚ.",
+      "dependencies": "Mathlib natural binomial coefficients, rational arithmetic, and finite matrix determinants. The frozen file compiled with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Fin N enumerates 0 through N−1. Both indices are cast to ℤ before adding s.",
+      "nonvacuity": "At (n,k,m)=(1,2,1) the order-five matrix for D(6,−1)(5) has zero top-left entry and determinant 2.",
+      "quantifiers": "Each integer shift s, each natural order N, and each pair of indices in Fin N.",
+      "scope_and_credit": "Johann Cigler, arXiv:2308.07642v2, p. 1, equation (2) and the following empty determinant convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=−1 is admitted for k≥2. k=1 is admitted for m≥0. The lower bound n=1 is explicit.",
+      "clause": "parameter-domain",
+      "conclusion": "The four Lean hypotheses express the full defined domain of the second identity.",
+      "definitions": "With h=k+m and a=1+m, the hypotheses give h≥1 and a≥0. The Lean integer positivity test is equivalent to h≥1.",
+      "dependencies": "Mathlib natural binomial coefficients, rational arithmetic, and finite matrix determinants. The frozen file compiled with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The positivity clause follows from the positive convolution-power domain in equation (1). The printed bounds allow h=0 only at k=1, m=−1, where the source determinant of the zeroth power is undefined.",
+      "nonvacuity": "n=k=1 and m=0 give h=a=1 and a well-defined identity at order 2.",
+      "quantifiers": "All integer n,k ≥ 1 and m ≥ −1 for which the positive-power determinant is defined.",
+      "scope_and_credit": "Johann Cigler, arXiv:2308.07642v2, p. 4, §2.1, Conjecture 5, second identity of (18), read with the positive-power convention on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For h=1 the correction is +1. For h=2 the correction is (−1)^n.",
+      "clause": "signed-determinant",
+      "conclusion": "The determinant is multiplied by exactly the left-hand sign of equation (18).",
+      "definitions": "h is the natural-number image of the positive integer k+m. The sign is (−1) to n times choose(h,2).",
+      "dependencies": "Mathlib natural binomial coefficients, rational arithmetic, and finite matrix determinants. The frozen file compiled with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The positivity hypothesis preserves h under Int.toNat. Both factors of the exponent are natural numbers.",
+      "nonvacuity": "At (n,k,m)=(1,2,0) the sign is −1, correcting D(4,0)(3)=−2 to 2.",
+      "quantifiers": "Every n,k,m in the parameter domain.",
+      "scope_and_credit": "Johann Cigler, arXiv:2308.07642v2, p. 4, §2.1, Conjecture 5, second identity of (18), left-hand prefactor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=−1 the offset is zero. At k=1 the offset is h and the order is h(n+1). In the interior k≥2, m≥0 one has 0<a<h.",
+      "clause": "power-shift-and-order",
+      "conclusion": "This is exactly the shifted order in the second identity. The first identity of (18) evaluates order hn.",
+      "definitions": "Lean uses h=(k+m).toNat and a=(1+m).toNat. The exponent is 2h and the order is hn+a. The shift −m remains an integer.",
+      "dependencies": "Mathlib natural binomial coefficients, rational arithmetic, and finite matrix determinants. The frozen file compiled with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "h is positive and a is nonnegative. The constraint k≥1 gives a≤h.",
+      "nonvacuity": "At (n,k,m)=(1,2,0) this identity evaluates order 3 and the first identity evaluates order 2.",
+      "quantifiers": "Every n,k,m in the parameter domain.",
+      "scope_and_credit": "Johann Cigler, arXiv:2308.07642v2, p. 4, §2.1, Conjecture 5, second identity of (18), determinant term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1 theorem 2 gives determinant (−1)^((n+1)choose(h,2)), yielding (−1)^choose(a,2) after correction. Equations (14)–(15) give the case k=2, m=−1 using C(x)^2=(C(x)−1)/x.",
+      "clause": "explicit-value",
+      "conclusion": "The sign-corrected determinant equals the monomial with the stated sign and exponent.",
+      "definitions": "The offset a supplies choose(a,2) for the right-hand sign. The exponent k−1 is natural and agrees with integer subtraction under k≥1.",
+      "dependencies": "Mathlib natural binomial coefficients, rational arithmetic, and finite matrix determinants. The frozen file compiled with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "m≥−1 makes a≥0. The base n+1 is evaluated exactly in ℚ.",
+      "nonvacuity": "At (n,k,m)=(1,2,1), the right-hand sign is −1 and the signed value is −2.",
+      "quantifiers": "Every n,k,m in the parameter domain.",
+      "scope_and_credit": "Johann Cigler, arXiv:2308.07642v2, p. 4, §2.1, Conjecture 5, second identity of (18). Boundary credits come from theorem 2, (10), citing Cigler–Krattenthaler (2011), Corollary 15, and from (14)–(15).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0db1c9f7f33e34e34c4d43df7afb962744e2f1498fbf1397df7d77dd59d3a99c",
+  "repository": "lean4human/L4H-20261209-050656-3B0C-CiglerConjecture5ShiftedResidue",
+  "reviewer_operation": "site-review-nQgAFFP1MrVgihm2tOSdd-D1AcWhP0_h0gZCfTtue98",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual publication, the frozen manuscript and the canonical Lean target preserve the printed bounds, the positive-power coefficient domain, the signed shift, the full order including offset, both binomial signs, and the explicit monomial value. The frozen manuscript identifies Johann Cigler's second identity of (18). The publication references credit the evaluations that imply its proved boundary cases.",
+  "source_digest": "8c5681a627659e8251a25d04c405c2428c0c05ce78affc304babfbf5e303badc",
+  "target_id": "proposition"
+}
